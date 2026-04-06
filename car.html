@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Precision Atelier | Vehicle Detail</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+    <style>
+        /* ── CAR DETAIL PAGE — Dedicated Focused Styles ── */
+
+        body { background-color: #f3f4f5; }
+
+        /* ── NAV ── */
+        .car-nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(16px);
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+        .car-nav .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: #231400;
+            letter-spacing: -0.5px;
+        }
+        .car-nav .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+        .car-nav .nav-links a {
+            font-weight: 600;
+            font-size: 14px;
+            color: #44474e;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.25s;
+        }
+        .car-nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 100%; height: 2px;
+            background: #c48b16;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+        .car-nav .nav-links a:hover { color: #231400; }
+        .car-nav .nav-links a:hover::after,
+        .car-nav .nav-links a.active::after { transform: scaleX(1); }
+        .car-nav .nav-links a.active { color: #c48b16; }
+        .car-nav .nav-btn {
+            background: #231400;
+            color: white;
+            border: none;
+            padding: 11px 26px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+        .car-nav .nav-btn:hover { background: #c48b16; }
+
+        /* ── BREADCRUMB ── */
+        .breadcrumb {
+            padding: 16px 60px;
+            font-size: 13px;
+            color: #75777e;
+            font-weight: 500;
+        }
+        .breadcrumb a { color: #75777e; text-decoration: none; }
+        .breadcrumb a:hover { color: #c48b16; }
+        .breadcrumb span { margin: 0 8px; }
+
+        /* ── HERO SECTION ── */
+        .car-hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            padding: 0 60px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* LEFT — Image Gallery */
+        .car-gallery { display: flex; flex-direction: column; gap: 14px; }
+
+        .car-main-img {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #e1e3e4;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        .car-main-img img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .car-main-img:hover img { transform: scale(1.03); }
+
+        .car-main-img .zoom-btn {
+            position: absolute;
+            top: 18px; right: 18px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transition: transform 0.2s;
+        }
+        .car-main-img .zoom-btn:hover { transform: scale(1.1); }
+
+        .car-main-img .badge-overlay {
+            position: absolute;
+            top: 18px; left: 18px;
+            background: rgba(35,20,0,0.82);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .car-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        .car-thumbnails .thumb {
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative;
+        }
+        .car-thumbnails .thumb:first-child { border-color: #c48b16; }
+        .car-thumbnails .thumb:hover { transform: translateY(-2px); border-color: #c48b16; }
+        .car-thumbnails .thumb img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+        .car-thumbnails .thumb .more-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(35,20,0,0.72);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        /* RIGHT — Car Info Panel */
+        .car-info {
+            background: white;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 90px;
+        }
+
+        .car-info .cpo-badge {
+            display: inline-block;
+            background: #f3f4f5;
+            color: #44474e;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .car-info h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: #231400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+
+        .car-info .tagline {
+            color: #75777e;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .car-info .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: #c48b16;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+            line-height: 1;
+        }
+
+        /* Specs Grid */
+        .car-specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .car-specs-grid .spec-item {
+            background: #f3f4f5;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .car-specs-grid .spec-item .spec-label {
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #75777e;
+            margin-bottom: 4px;
+        }
+        .car-specs-grid .spec-item .spec-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: #231400;
+        }
+
+        /* Action Buttons */
+        .car-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .car-actions .btn-primary {
+            flex: 1;
+            background: #c48b16;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.2s;
+            box-shadow: 0 4px 20px rgba(196,139,22,0.35);
+        }
+        .car-actions .btn-primary:hover {
+            background: #a6730e;
+            transform: translateY(-1px);
+        }
+        .car-actions .btn-wishlist {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid #e1e3e4;
+            background: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: border-color 0.25s, transform 0.2s;
+            flex-shrink: 0;
+        }
+        .car-actions .btn-wishlist:hover {
+            border-color: #e53e3e;
+            transform: scale(1.08);
+        }
+
+        /* Trust Badges */
+        .trust-badges { display: flex; flex-direction: column; gap: 10px; }
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8f9fa;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #e7e8e9;
+        }
+        .trust-badge .badge-icon { font-size: 20px; }
+        .trust-badge .badge-text p:first-child {
+            font-weight: 800;
+            font-size: 14px;
+            color: #231400;
+            margin-bottom: 2px;
+        }
+        .trust-badge .badge-text p:last-child {
+            font-size: 12px;
+            color: #75777e;
+        }
+
+        /* ── TECH SPECS SECTION ── */
+        .tech-specs-section {
+            background: white;
+            padding: 50px 60px;
+        }
+        .tech-specs-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -0.3px;
+            color: #231400;
+            border-left: 5px solid #c48b16;
+            padding-left: 16px;
+            margin-bottom: 36px;
+        }
+        .specs-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 80px;
+            max-width: 900px;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #e7e8e9;
+            font-size: 14px;
+        }
+        .spec-row .spec-name { color: #75777e; }
+        .spec-row .spec-val { font-weight: 700; color: #231400; }
+
+        /* ── SIMILAR CARS ── */
+        .similar-section {
+            padding: 50px 60px;
+            background: #f3f4f5;
+        }
+        .similar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .similar-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            color: #231400;
+            letter-spacing: -0.3px;
+        }
+        .similar-header a {
+            color: #c48b16;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .similar-header a:hover { opacity: 0.75; }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .similar-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .similar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+        }
+        .similar-card .card-img {
+            overflow: hidden;
+            height: 210px;
+        }
+        .similar-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .similar-card:hover .card-img img { transform: scale(1.06); }
+        .similar-card .card-body { padding: 22px; }
+        .similar-card .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .similar-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #231400;
+            letter-spacing: -0.2px;
+            max-width: 65%;
+        }
+        .similar-card .card-price {
+            color: #c48b16;
+            font-weight: 900;
+            font-size: 17px;
+            letter-spacing: -0.5px;
+        }
+        .similar-card .card-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .similar-card .card-tags span {
+            background: #f3f4f5;
+            color: #44474e;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .similar-card .card-btn {
+            width: 100%;
+            background: transparent;
+            border: 1.5px solid #e1e3e4;
+            padding: 11px;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            color: #231400;
+            transition: background 0.25s, color 0.25s, border-color 0.25s;
+        }
+        .similar-card .card-btn:hover {
+            background: #231400;
+            color: white;
+            border-color: #231400;
+        }
+
+        /* ── FOOTER ── */
+        .car-footer {
+            background: #0d0d0d;
+            color: #aaa;
+            padding: 36px 60px;
+            font-size: 13px;
+        }
+        .car-footer .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .car-footer strong { color: #f8f9fa; font-size: 17px; }
+        .car-footer .footer-links { display: flex; gap: 28px; }
+        .car-footer .footer-links a {
+            color: #aaa; text-decoration: none; font-weight: 600;
+            transition: color 0.2s;
+        }
+        .car-footer .footer-links a:hover { color: #c48b16; }
+        .car-footer .copyright {
+            text-align: center;
+            color: #555;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .car-hero { grid-template-columns: 1fr; }
+            .car-info { position: static; }
+            .similar-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .car-nav, .breadcrumb, .car-hero,
+            .tech-specs-section, .similar-section, .car-footer { padding-left: 24px; padding-right: 24px; }
+            .car-info h1 { font-size: 26px; }
+            .car-info .price { font-size: 32px; }
+            .car-thumbnails { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+            .car-main-img img { height: 300px; }
+            .specs-table { grid-template-columns: 1fr; gap: 0; }
+            .similar-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="car-nav">
+        <div class="brand">The Precision Atelier</div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="market place.html" class="active">Marketplace</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="connect.html">Contact</a>
+        </div>
+        <button class="nav-btn">List Your Car</button>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="home.html">Home</a><span>›</span>
+        <a href="market place.html">Marketplace</a><span>›</span>
+        2023 Porsche 911 Carrera S
+    </div>
+
+    <!-- Hero: Gallery + Info -->
+    <div class="car-hero">
+
+        <!-- Left: Image Gallery -->
+        <div class="car-gallery">
+            <div class="car-main-img">
+                <span class="badge-overlay">Featured</span>
+                <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&h=600&fit=crop"
+                     alt="2023 Porsche 911 Carrera S">
+                <button class="zoom-btn">🔍</button>
+            </div>
+
+            <div class="car-thumbnails">
+                <div class="thumb">
+                    <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=200&h=130&fit=crop" alt="Front view">
+                </div>
+                <div class="thumb">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=200&h=130&fit=crop" alt="Rear view">
+                </div>
+                <div class="thumb">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=200&h=130&fit=crop" alt="Interior">
+                </div>
+                <div class="thumb">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=200&h=130&fit=crop" alt="Side">
+                </div>
+                <div class="thumb" style="position:relative;">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=200&h=130&fit=crop" alt="More">
+                    <div class="more-overlay">+12</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Info Panel -->
+        <div class="car-info">
+            <span class="cpo-badge">Certified Pre-Owned</span>
+            <h1>2023 Porsche 911 Carrera S</h1>
+            <p class="tagline">Individually curated. Meticulously maintained.</p>
+            <div class="price">$142,500</div>
+
+            <div class="car-specs-grid">
+                <div class="spec-item">
+                    <div class="spec-label">Mileage</div>
+                    <div class="spec-value">4,200 mi</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Fuel Type</div>
+                    <div class="spec-value">Gasoline</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Transmission</div>
+                    <div class="spec-value">8-Speed PDK</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Exterior</div>
+                    <div class="spec-value">Agate Grey</div>
+                </div>
+            </div>
+
+            <div class="car-actions">
+                <button class="btn-primary">Contact Seller</button>
+                <button class="btn-wishlist">❤️</button>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="badge-icon">✅</span>
+                    <div class="badge-text">
+                        <p>12-Month Warranty</p>
+                        <p>Full coverage and roadside assistance included.</p>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <span class="badge-icon">🚚</span>
+                    <div class="badge-text">
+                        <p>Nationwide Delivery</p>
+                        <p>Secure transport directly to your driveway.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Specifications -->
+    <div class="tech-specs-section">
+        <h2>Technical Specifications</h2>
+        <div class="specs-table">
+            <div>
+                <div class="spec-row">
+                    <span class="spec-name">Engine</span>
+                    <span class="spec-val">3.0L Twin-Turbo Flat-6</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">Power</span>
+                    <span class="spec-val">443 hp @ 6,500 rpm</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">Torque</span>
+                    <span class="spec-val">390 lb-ft @ 2,300 rpm</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">0–60 mph</span>
+                    <span class="spec-val">3.3 Seconds</span>
+                </div>
+            </div>
+            <div>
+                <div class="spec-row">
+                    <span class="spec-name">Drivetrain</span>
+                    <span class="spec-val">Rear-Wheel Drive</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">Top Speed</span>
+                    <span class="spec-val">191 mph</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">Seating</span>
+                    <span class="spec-val">4 (2+2)</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-name">Curb Weight</span>
+                    <span class="spec-val">3,382 lbs</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Cars -->
+    <div class="similar-section">
+        <div class="similar-header">
+            <h2>Similar Inventory</h2>
+            <a href="market place.html">View Marketplace →</a>
+        </div>
+        <div class="similar-grid">
+
+            <div class="similar-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500&h=300&fit=crop" alt="BMW M3">
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>2021 BMW M3 Competition</h3>
+                        <span class="card-price">$89,900</span>
+                    </div>
+                    <div class="card-tags">
+                        <span>12k mi</span>
+                        <span>Manual</span>
+                        <span>2021</span>
+                    </div>
+                    <button class="card-btn">View Details</button>
+                </div>
+            </div>
+
+            <div class="similar-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&h=300&fit=crop" alt="Ferrari 488">
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>2019 Ferrari 488 GTB</h3>
+                        <span class="card-price">$275,000</span>
+                    </div>
+                    <div class="card-tags">
+                        <span>3k mi</span>
+                        <span>Auto</span>
+                        <span>2019</span>
+                    </div>
+                    <button class="card-btn">View Details</button>
+                </div>
+            </div>
+
+            <div class="similar-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=500&h=300&fit=crop" alt="Audi R8">
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>2022 Audi R8 V10</h3>
+                        <span class="card-price">$198,000</span>
+                    </div>
+                    <div class="card-tags">
+                        <span>1,500 mi</span>
+                        <span>S-Tronic</span>
+                        <span>2022</span>
+                    </div>
+                    <button class="card-btn">View Details</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="car-footer">
+        <div class="footer-inner">
+            <strong>The Precision Atelier</strong>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Settings</a>
+                <a href="#">Support</a>
+            </div>
+            <div>© 2024 The Precision Atelier.</div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,2137 @@
+/* ============================================================
+   The Precision Atelier — style.css
+   Design: Stitch / Velocity Elite Editorial Aesthetic
+   Colors: Deep Navy (#231400) + Amber (#c48b16 / #ffb955)
+   Font: Montserrat (headlines) + Inter (body)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+/* ----------------------------------------------------------
+   CSS VARIABLES — Design Tokens (Stitch-aligned)
+---------------------------------------------------------- */
+:root {
+  /* Core Palette */
+  --primary:            #231400;      /* Deep navy/brown */
+  --primary-light:      #3f2600;
+  --accent:             #c48b16;      /* Amber gold */
+  --accent-bright:      #ffb955;      /* Lighter amber */
+  --accent-dim:         #835500;
+
+  /* Surface Tiers (Stitch's layered surface system) */
+  --surface:                  #f8f9fa;
+  --surface-container-low:    #f3f4f5;
+  --surface-container:        #edeeef;
+  --surface-container-high:   #e7e8e9;
+  --surface-container-highest:#e1e3e4;
+  --surface-lowest:           #ffffff;
+
+  /* Text */
+  --on-surface:         #191c1d;
+  --on-surface-variant: #44474e;
+  --outline:            #75777e;
+  --outline-variant:    #c5c6cf;
+
+  /* Shadows */
+  --shadow-sm:   0 2px 12px rgba(26,43,74,0.05);
+  --shadow-md:   0 8px 32px rgba(26,43,74,0.08);
+  --shadow-lg:   0 20px 60px rgba(26,43,74,0.12);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.04);
+
+  /* Border Radius */
+  --radius-sm:   0.5rem;
+  --radius:      1rem;
+  --radius-lg:   1.5rem;
+  --radius-xl:   2rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----------------------------------------------------------
+   RESET & BASE
+---------------------------------------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul { list-style: none; }
+
+/* ----------------------------------------------------------
+   ANIMATED NAV LINKS (JS-powered underline)
+   Applied by main.js via CSS classes
+---------------------------------------------------------- */
+header ul li a,
+nav a,
+#navLinks a {
+  position: relative;
+  --underline-scale: 0;
+}
+
+header ul li a::after,
+nav a::after,
+#navLinks a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(var(--underline-scale, 0));
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header ul li a:hover,
+nav a:hover,
+#navLinks a:hover {
+  color: var(--primary) !important;
+  --underline-scale: 1;
+}
+
+.nav-active {
+  color: var(--accent) !important;
+  --underline-scale: 1 !important;
+}
+
+.nav-click-flash {
+  opacity: 0.7;
+}
+
+/* ----------------------------------------------------------
+   STICKY HEADER STATES (toggled by main.js)
+---------------------------------------------------------- */
+header,
+nav {
+  transition: background-color 0.35s ease, box-shadow 0.35s ease,
+              transform 0.35s ease, padding 0.35s ease;
+}
+
+.header-scrolled {
+  box-shadow: var(--shadow-md) !important;
+  background-color: rgba(248, 249, 250, 0.9) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.header-hidden {
+  transform: translateY(-100%);
+}
+
+/* ----------------------------------------------------------
+   MOBILE NAV (toggled by main.js)
+---------------------------------------------------------- */
+@media (max-width: 768px) {
+  header ul,
+  nav > div > div:nth-child(2) {
+    display: none !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface-lowest);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    gap: 15px;
+    z-index: 999;
+  }
+
+  header ul.mobile-nav-open,
+  nav > div > div:nth-child(2).mobile-nav-open {
+    display: flex !important;
+  }
+
+  header span {
+    display: block !important;
+    cursor: pointer;
+    font-size: 22px;
+    padding: 5px;
+  }
+}
+
+/* ----------------------------------------------------------
+   GLOBAL FOOTER
+---------------------------------------------------------- */
+footer {
+  background-color: #0d0d0d;
+  color: #aaa;
+  padding: 40px 50px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+footer > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+footer strong { color: #f8f9fa; font-size: 18px; }
+footer p { margin: 0; color: #666; font-size: 13px; }
+
+footer a {
+  color: #aaa;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+}
+
+footer a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+footer a:hover { color: #f8f9fa; }
+footer a:hover::after { transform: scaleX(1); }
+
+footer > div > div:last-child {
+  display: flex;
+  gap: 12px;
+}
+
+footer > div > div:last-child a {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-bright);
+  transition: var(--transition);
+}
+
+footer > div > div:last-child a:hover {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* ============================================================
+   HOME PAGE
+============================================================ */
+
+/* Header */
+header {
+  background-color: rgba(255,255,255,0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 20px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+header > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+}
+
+header ul {
+  display: flex;
+  gap: 40px;
+}
+
+header ul li a {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.2px;
+}
+
+header span { display: none; }
+
+/* Hero Section */
+main > section:first-of-type {
+  background-image:
+    linear-gradient(to right, rgba(35,20,0,0.88) 40%, rgba(35,20,0,0.3) 100%),
+    url("https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=1600&h=900&fit=crop");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 160px 80px 220px;
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+}
+
+main > section:first-of-type > div {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+main > section:first-of-type > div > div {
+  max-width: 680px;
+}
+
+main > section:first-of-type h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+main > section:first-of-type h1 span {
+  color: var(--accent-bright);
+}
+
+main > section:first-of-type p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 36px;
+}
+
+main > section:first-of-type > div > div > div {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+main > section:first-of-type > div > div > div a {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 15px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+main > section:first-of-type > div > div > div a:first-child {
+  background-color: var(--accent);
+  color: white;
+  box-shadow: 0 4px 20px rgba(196,139,22,0.4);
+}
+
+main > section:first-of-type > div > div > div a:first-child:hover {
+  background-color: var(--accent-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196,139,22,0.5);
+}
+
+main > section:first-of-type > div > div > div a:last-child {
+  border: 2px solid rgba(255,255,255,0.4);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+
+main > section:first-of-type > div > div > div a:last-child:hover {
+  background-color: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}
+
+/* Search Bar */
+.search {
+  background-color: var(--surface-lowest);
+  padding: 20px 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 85%;
+  max-width: 980px;
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(197,198,207,0.15);
+}
+
+.search select {
+  flex: 1;
+  padding: 14px 18px;
+  border: none;
+  background-color: var(--surface-container-high);
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--on-surface);
+  outline: none;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.search select:focus {
+  background-color: var(--surface-container-highest);
+  box-shadow: 0 0 0 3px rgba(196,139,22,0.18);
+}
+
+.search button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.search button:hover {
+  background-color: var(--accent);
+  transform: scale(0.97);
+}
+
+/* Featured Listings Section */
+main > section:nth-of-type(2) {
+  padding: 110px 80px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+main > section:nth-of-type(2) h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+main > section:nth-of-type(2) > div > p {
+  color: var(--on-surface-variant);
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+main > section:nth-of-type(2) > div > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+main > section:nth-of-type(2) > div > div > div {
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.08);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+main > section:nth-of-type(2) > div > div > div:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+main > section:nth-of-type(2) img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main > section:nth-of-type(2) > div > div > div:hover img {
+  transform: scale(1.07);
+}
+
+main > section:nth-of-type(2) > div > div > div > div {
+  padding: 24px;
+}
+
+main > section:nth-of-type(2) h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(1) {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(2) {
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+main > section:nth-of-type(2) a {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+main > section:nth-of-type(2) a:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Why Choose Us (Features) Section */
+main > section:nth-of-type(3) {
+  background-color: var(--surface-container-low);
+  padding: 80px;
+}
+
+main > section:nth-of-type(3) > div > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+main > section:nth-of-type(3) > div > div > div {
+  background-color: var(--surface-lowest);
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.1);
+  transition: var(--transition);
+}
+
+main > section:nth-of-type(3) > div > div > div:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+main > section:nth-of-type(3) > div > div > div > div {
+  width: 56px;
+  height: 56px;
+  background-color: var(--accent);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 18px;
+}
+
+main > section:nth-of-type(3) h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+main > section:nth-of-type(3) p {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Testimonial Section */
+main > section:nth-of-type(4) {
+  padding: 60px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+main > section:nth-of-type(4) > div > div {
+  background-color: var(--primary);
+  border-radius: var(--radius-xl);
+  display: grid;
+  grid-template-columns: 45% 55%;
+  overflow: hidden;
+  align-items: center;
+}
+
+main > section:nth-of-type(4) img {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+main > section:nth-of-type(4) p,
+main > section:nth-of-type(4) div p {
+  font-size: 28px !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  padding: 0 50px;
+  text-align: center;
+  line-height: 1.4;
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+main > section:nth-of-type(4) span,
+main > section:nth-of-type(4) div span {
+  color: var(--accent-bright) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-align: right;
+  padding: 16px 50px 0 0;
+  display: block;
+}
+
+/* Gallery Preview */
+main > section:nth-of-type(5) {
+  padding: 60px 80px;
+  background-color: var(--surface);
+}
+
+main > section:nth-of-type(5) h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--primary);
+  margin-bottom: 28px;
+}
+
+main > section:nth-of-type(5) > div > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+main > section:nth-of-type(5) > div > div > div {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+main > section:nth-of-type(5) img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main > section:nth-of-type(5) > div > div > div:hover img {
+  transform: scale(1.06);
+}
+
+/* Contact / Consultation (nested main) */
+main main {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  background-color: var(--surface-lowest);
+  max-width: 960px;
+  margin: 80px auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+main main h2 {
+  grid-column: 1;
+  color: var(--primary);
+  padding: 50px 50px 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+main main > p:nth-of-type(1) {
+  grid-column: 1;
+  color: var(--on-surface-variant);
+  padding: 0 50px 16px;
+  font-size: 14px;
+}
+
+main main > p:nth-of-type(2) {
+  grid-column: 1;
+  color: var(--primary);
+  padding: 0 50px 50px;
+  line-height: 2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main main form {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  background-color: var(--surface-container-low);
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main main form div { margin-bottom: 18px; }
+
+main main form label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--on-surface-variant);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+main main form input,
+main main form select,
+main main form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--on-surface);
+  outline: none;
+  transition: var(--transition);
+}
+
+main main form textarea { min-height: 110px; resize: vertical; }
+
+main main form button {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px 36px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: var(--transition);
+}
+
+main main form button:hover { background-color: var(--accent); }
+
+main main footer {
+  grid-column: 1 / -1;
+  background-color: #111;
+  color: #666;
+  text-align: center;
+  padding: 18px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   MARKETPLACE PAGE
+============================================================ */
+nav {
+  background-color: rgba(255,255,255,0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 18px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+nav > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+nav strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+}
+
+nav > div > div:nth-child(2) {
+  display: flex;
+  gap: 36px;
+}
+
+nav > div > div:nth-child(2) a {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--on-surface-variant);
+}
+
+nav > div > div:nth-child(2) a strong {
+  color: var(--accent);
+  font-size: 14px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+}
+
+nav > div > div:nth-child(3) button:first-child {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+nav > div > div:nth-child(3) button:first-child:hover {
+  background-color: var(--accent);
+}
+
+nav > div > div:nth-child(3) button:last-child { display: none; }
+
+/* Marketplace Layout */
+main > div {
+  display: flex;
+  padding: 40px 50px;
+  gap: 36px;
+  align-items: flex-start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Sidebar */
+aside {
+  width: 265px;
+  background-color: var(--surface-lowest);
+  padding: 28px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.1);
+}
+
+aside > div > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+aside h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+aside > div > div:first-child button {
+  background: none;
+  border: none;
+  color: var(--outline);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+aside > div > div:first-child button:hover { color: var(--accent); }
+
+aside label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--on-surface-variant);
+  margin-bottom: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+aside > div > div > div { margin-bottom: 30px; }
+
+aside select {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--surface-container-high);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--on-surface);
+  outline: none;
+  cursor: pointer;
+}
+
+aside input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+aside input[type="range"] + div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: var(--on-surface-variant);
+}
+
+aside label:has(input[type="checkbox"]),
+aside label:has(input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  text-transform: none;
+  color: var(--on-surface);
+  font-weight: 600;
+  margin-bottom: 12px;
+  cursor: pointer;
+  letter-spacing: 0;
+}
+
+aside input[type="checkbox"],
+aside input[type="radio"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+aside > div > button {
+  width: 100%;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+aside > div > button:hover { background-color: var(--accent); }
+
+/* Inventory Grid */
+section { flex: 1; }
+
+section > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+section > div:first-child h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+section > div:first-child p {
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+
+section > div:first-child > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+section > div:first-child select {
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  color: var(--on-surface);
+}
+
+section > div:nth-of-type(2) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+section > div:nth-of-type(2) > div {
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+section > div:nth-of-type(2) > div:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+section > div:nth-of-type(2) > div > div:first-child { position: relative; }
+
+section > div:nth-of-type(2) img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+section > div:nth-of-type(2) > div:hover img { transform: scale(1.05); }
+
+section > div:nth-of-type(2) > div > div:first-child > div {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(35,20,0,0.85);
+  color: white;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+section > div:nth-of-type(2) > div > div:last-child { padding: 22px; }
+
+section > div:nth-of-type(2) > div > div:last-child > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+section > div:nth-of-type(2) h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  max-width: 65%;
+  line-height: 1.3;
+  color: var(--primary);
+  letter-spacing: -0.2px;
+}
+
+section > div:nth-of-type(2) > div > div:last-child > div:first-child > span {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+
+section > div:nth-of-type(2) > div > div:last-child > div:nth-child(2) {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+section > div:nth-of-type(2) > div > div:last-child > div:nth-child(2) span {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+section > div:nth-of-type(2) button {
+  width: 100%;
+  background-color: transparent;
+  border: 1.5px solid var(--outline-variant);
+  padding: 11px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--on-surface);
+}
+
+section > div:nth-of-type(2) button:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Pagination */
+section > div:last-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 50px;
+}
+
+section > div:last-child button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-lowest);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+section > div:last-child button:hover { border-color: var(--primary); }
+
+section > div:last-child button:nth-child(2) {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+}
+
+section > div:last-child span {
+  font-weight: 700;
+  color: var(--outline);
+}
+
+/* ============================================================
+   CAR DETAIL PAGE
+============================================================ */
+main > div:not(:has(aside)) {
+  display: block;
+  padding: 0;
+  max-width: 100%;
+}
+
+nav:not(:has(button + button)) > div > button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+nav:not(:has(button + button)) > div > button:hover {
+  background-color: var(--accent);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) {
+  display: flex;
+  gap: 50px;
+  padding: 40px 60px;
+  background-color: var(--surface-container-low);
+  align-items: flex-start;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child { flex: 1.2; }
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:first-child {
+  position: relative;
+  background-color: var(--surface-container-high);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:first-child img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:first-child > div button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:last-child {
+  display: flex;
+  gap: 12px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:last-child > div {
+  flex: 1;
+  height: 88px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: var(--transition);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:last-child > div:first-child {
+  border-color: var(--accent);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:last-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:last-child > div:last-child span {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(35,20,0,0.72);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child { flex: 1; }
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-child(1) span {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--primary);
+  margin: 14px 0 8px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child p {
+  color: var(--on-surface-variant);
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(2) {
+  color: var(--accent);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-bottom: 28px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(3) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(3) > div {
+  background-color: var(--surface-lowest);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(197,198,207,0.15);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(3) > div > div:first-child {
+  font-size: 9px;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(3) > div > div:last-child {
+  font-size: 15px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(4) {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(4) button:first-child {
+  flex: 1;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(4) button:first-child:hover {
+  background-color: var(--accent-dim);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(4) button:last-child {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  cursor: pointer;
+  font-size: 20px;
+  transition: var(--transition);
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(5) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(1) > div:last-child > div:nth-of-type(5) > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--surface-lowest);
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(197,198,207,0.12);
+}
+
+/* Tech Specs Table */
+main > div:not(:has(aside)) > div:nth-child(2) {
+  padding: 50px 60px;
+  background-color: var(--surface-lowest);
+}
+
+main > div:not(:has(aside)) > div:nth-child(2) h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  border-left: 5px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 36px;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
+  color: var(--primary);
+}
+
+main > div:not(:has(aside)) > div:nth-child(2) > div {
+  display: flex;
+  gap: 80px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(2) > div > div { flex: 1; }
+
+main > div:not(:has(aside)) > div:nth-child(2) > div > div > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 14px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(2) > div > div > div span:first-child {
+  color: var(--on-surface-variant);
+}
+
+main > div:not(:has(aside)) > div:nth-child(2) > div > div > div span:last-child {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Similar Cars */
+main > div:not(:has(aside)) > div:nth-child(3) {
+  padding: 50px 60px;
+  background-color: var(--surface-container-low);
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:first-child h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
+  color: var(--primary);
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:first-child a {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div {
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div:hover img {
+  transform: scale(1.05);
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div > div:last-child {
+  padding: 22px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div > div:last-child > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.2px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div > div:last-child > div:first-child > span {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 18px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div > div:last-child > div:nth-child(2) {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child > div > div:last-child > div:nth-child(2) span {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child button {
+  width: 100%;
+  background-color: transparent;
+  border: 1.5px solid var(--outline-variant);
+  padding: 11px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+main > div:not(:has(aside)) > div:nth-child(3) > div:last-child button:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ============================================================
+   CONTACT PAGE
+============================================================ */
+body:has(input[placeholder="Enzo Ferrari"]) main {
+  width: 100%;
+  display: block;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form br,
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > br {
+  display: none;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > header {
+  display: block;
+  text-align: left;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > header h1::first-line {
+  color: var(--primary);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > header p {
+  font-size: 16px;
+  color: var(--on-surface-variant);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child {
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.1);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:first-child {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  font-size: 80px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 28px;
+  letter-spacing: -0.3px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) > div > div:first-child {
+  width: 44px;
+  height: 44px;
+  background-color: var(--surface-container-high);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) > div > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) > div > div:last-child p:first-child {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  letter-spacing: 1.2px;
+  margin: 0;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:nth-of-type(2) > div > div:last-child p:last-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:last-child {
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:last-child p {
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:first-child > div > div:last-child > div {
+  display: flex;
+  gap: 24px;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) > div:last-child {
+  background-color: var(--surface-lowest);
+  border-radius: var(--radius-xl);
+  padding: 50px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(197,198,207,0.1);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form > div > div:nth-of-type(1),
+body:has(input[placeholder="Enzo Ferrari"]) form > div > div:nth-of-type(2) {
+  grid-column: span 1;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form > div > div:nth-of-type(3),
+body:has(input[placeholder="Enzo Ferrari"]) form > div > div:nth-of-type(4) {
+  grid-column: span 2;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form input,
+body:has(input[placeholder="Enzo Ferrari"]) form textarea {
+  width: 100%;
+  padding: 15px 16px;
+  background-color: var(--surface-container-low);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  color: var(--on-surface);
+  transition: var(--transition);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form button {
+  grid-column: span 2;
+  width: 100%;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: var(--transition);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) form button:hover {
+  background-color: var(--accent-dim);
+}
+
+/* Map Section */
+body:has(input[placeholder="Enzo Ferrari"]) section {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div {
+  position: relative;
+  height: 420px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > div:nth-of-type(1) {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.75), transparent);
+  z-index: 2;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > div:nth-of-type(2) {
+  position: absolute;
+  bottom: 36px;
+  left: 36px;
+  background-color: var(--surface-lowest);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  width: 300px;
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > div:nth-of-type(2) h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > div:nth-of-type(2) p {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+body:has(input[placeholder="Enzo Ferrari"]) section > div > div:nth-of-type(2) a {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ============================================================
+   GALLERY PAGE
+============================================================ */
+body:has(#navLinks) {
+  background-color: var(--surface-lowest);
+}
+
+body:has(#navLinks) nav {
+  padding: 22px 50px;
+  width: 100%;
+}
+
+body:has(#navLinks) nav > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+body:has(#navLinks) nav > div > div:first-child  { justify-self: start; }
+body:has(#navLinks) nav > div > div:nth-child(2)  { justify-self: center; }
+body:has(#navLinks) nav > div > div:last-child     { justify-self: end; }
+
+body:has(#navLinks) #navLinks {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+body:has(#navLinks) #navLinks li { display: inline-block; }
+
+body:has(#navLinks) #navLinks a {
+  text-decoration: none;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: 14px;
+  padding-bottom: 4px;
+}
+
+body:has(#navLinks) #navLinks a[href="gallery.html"] {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+body:has(#navLinks) nav button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body:has(#navLinks) nav button:hover {
+  background-color: var(--accent-dim);
+}
+
+body:has(#navLinks) main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 60px 100px;
+  display: block;
+}
+
+body:has(#navLinks) main > header {
+  margin-bottom: 48px;
+  text-align: left;
+}
+
+body:has(#navLinks) main > header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+body:has(#navLinks) main > header h1::first-line {
+  color: var(--primary);
+}
+
+body:has(#navLinks) main > header p {
+  color: var(--on-surface-variant);
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* Filter Tabs */
+body:has(#navLinks) main > div:nth-of-type(1) {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+body:has(#navLinks) main > div:nth-of-type(1) button {
+  background-color: var(--surface-container-high);
+  border: none;
+  padding: 11px 28px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body:has(#navLinks) main > div:nth-of-type(1) button:first-child,
+body:has(#navLinks) main > div:nth-of-type(1) button.filter-active {
+  background-color: var(--primary);
+  color: white;
+}
+
+body:has(#navLinks) main > div:nth-of-type(1) button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Photo Grid */
+body:has(#navLinks) main > div:nth-of-type(2) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div {
+  position: relative;
+  border-radius: var(--radius-xl);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--surface-container-high);
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div > div {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div:hover > div { opacity: 1; }
+body:has(#navLinks) main > div:nth-of-type(2) > div:hover img { transform: scale(1.06); }
+
+body:has(#navLinks) main > div:nth-of-type(2) > div > div span {
+  color: var(--accent-bright);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div > div h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div > div button {
+  background-color: white;
+  color: var(--primary);
+  border: none;
+  padding: 11px 28px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body:has(#navLinks) main > div:nth-of-type(2) > div > div button:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* Load More */
+body:has(#navLinks) main > div:nth-of-type(3) {
+  text-align: center;
+  margin-top: 56px;
+}
+
+body:has(#navLinks) main > div:nth-of-type(3) button {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 14px 40px;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body:has(#navLinks) main > div:nth-of-type(3) button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet & Mobile
+============================================================ */
+@media (max-width: 1024px) {
+  main > section:nth-of-type(2) > div > div,
+  body:has(#navLinks) main > div:nth-of-type(2),
+  main > div:not(:has(aside)) > div:nth-child(3) > div:last-child {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  main > section:first-of-type h1 { font-size: 52px; }
+  main > section:nth-of-type(4) > div > div { grid-template-columns: 1fr; }
+  main > section:nth-of-type(4) img { height: 280px; }
+}
+
+@media (max-width: 768px) {
+  header, nav { padding: 16px 24px; }
+
+  main > section:first-of-type {
+    padding: 120px 28px 160px;
+    min-height: 600px;
+  }
+
+  main > section:first-of-type h1 { font-size: 40px; letter-spacing: -1px; }
+
+  .search {
+    flex-direction: column;
+    width: 92%;
+    border-radius: var(--radius-xl);
+    bottom: -60px;
+    padding: 20px;
+  }
+
+  main > section:nth-of-type(2) { padding: 90px 24px 40px; }
+  main > section:nth-of-type(2) > div > div { grid-template-columns: 1fr; }
+  main > section:nth-of-type(3) > div > div { grid-template-columns: 1fr; }
+  main > section:nth-of-type(3) { padding: 50px 24px; }
+  main > section:nth-of-type(5) { padding: 40px 24px; }
+  main > section:nth-of-type(5) > div > div { grid-template-columns: 1fr 1fr; }
+
+  main > div { flex-direction: column; padding: 24px; }
+  aside { width: 100%; }
+  section > div:nth-of-type(2) { grid-template-columns: 1fr; }
+
+  main > div:not(:has(aside)) > div:nth-child(1) { flex-direction: column; padding: 28px; }
+  main > div:not(:has(aside)) > div:nth-child(2) { padding: 28px; }
+  main > div:not(:has(aside)) > div:nth-child(2) > div { flex-direction: column; gap: 0; }
+  main > div:not(:has(aside)) > div:nth-child(3) { padding: 28px; }
+  main > div:not(:has(aside)) > div:nth-child(3) > div:last-child { grid-template-columns: 1fr; }
+  main > div:not(:has(aside)) > div:nth-child(1) > div:first-child > div:first-child img { height: 300px; }
+  main > div:not(:has(aside)) > div:nth-child(1) > div:last-child h1 { font-size: 28px; }
+
+  body:has(input[placeholder="Enzo Ferrari"]) main > div { padding: 30px 24px; }
+  body:has(input[placeholder="Enzo Ferrari"]) main > div > div:has(form) { grid-template-columns: 1fr; }
+  body:has(input[placeholder="Enzo Ferrari"]) main > div > header h1 { font-size: 46px; }
+
+  body:has(#navLinks) main { padding: 40px 24px 60px; }
+  body:has(#navLinks) main > header h1 { font-size: 52px; }
+  body:has(#navLinks) main > div:nth-of-type(2) { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  main main { grid-template-columns: 1fr; }
+  main main form { grid-column: 1; grid-row: auto; }
+
+  footer { padding: 30px 24px; }
+  footer > div { flex-direction: column; text-align: center; gap: 16px; }
+}
